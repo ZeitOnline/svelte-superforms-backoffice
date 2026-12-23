@@ -1,29 +1,15 @@
 {
-	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"dependencyDashboard": true,
-	"lockFileMaintenance": { "enabled": true },
-	"schedule": ["before 5am on friday"],
-	"timezone": "Europe/Berlin",
-	"packageRules": [
-		{
-			"description": "Group (minor) Python package updates into single PRs",
-			"groupName": "pipenv",
-			"automerge": true,
-			"matchUpdateTypes": ["minor", "patch", "lockFileMaintenance"],
-			"matchManagers": ["pipenv"]
-		},
-		{
-			"description": "Group (minor) Node package updates into single PRs",
-			"groupName": "node",
-			"automerge": true,
-			"matchUpdateTypes": ["minor", "patch", "lockFileMaintenance"],
-			"matchManagers": ["npm"]
-		},
-		{
-			"description": "Auto-merge updates for Docker & 'pre-commit'",
-			"automerge": true,
-			"matchUpdateTypes": ["minor", "patch", "digest"],
-			"matchManagers": ["dockerfile", "pre-commit"]
-		}
-	]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>zeitonline/renovate-config//eng/default",
+    "github>zeitonline/renovate-config//eng/nodejs"
+  ],
+  "packageRules": [
+    {
+      "description": "Auto-merge updates of the 'pre-commit' hooks",
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchManagers": ["pre-commit"]
+    }
+  ]
 }
